@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شاهنامه برای امروز</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1f2528;
+      --muted: #667075;
+      --paper: #fbfaf6;
+      --panel: #ffffff;
+      --line: #d9d1c4;
+      --rose: #a33d4e;
+      --teal: #176f6b;
+      --gold: #b7791f;
+      --blue: #315f91;
+      --shadow: 0 14px 38px rgba(42, 32, 22, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.75;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, rgba(163, 61, 78, 0.12), transparent 26rem),
+        radial-gradient(circle at 82% 4%, rgba(23, 111, 107, 0.12), transparent 24rem),
+        linear-gradient(135deg, #fbfaf6 0%, #f2eee5 100%);
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 36px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0 20px;
+      border-bottom: 1px solid rgba(31, 37, 40, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .emblem {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+      border: 1px solid rgba(31, 37, 40, 0.16);
+      background: #fffaf0;
+      box-shadow: 0 8px 22px rgba(42, 32, 22, 0.1);
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: clamp(1.35rem, 3vw, 2.3rem);
+      letter-spacing: 0;
+      line-height: 1.3;
+    }
+
+    .tagline {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid rgba(23, 111, 107, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--teal);
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      background: var(--teal);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(23, 111, 107, 0.14);
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 340px minmax(0, 1fr);
+      gap: 22px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .sidebar,
+    .detail {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(31, 37, 40, 0.12);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      padding: 16px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #30383c;
+    }
+
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+    }
+
+    .theme-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip,
+    .ghost-button,
+    .primary-button {
+      min-height: 40px;
+      border: 1px solid transparent;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+
+    .chip {
+      background: #f4efe5;
+      color: #4b4136;
+    }
+
+    .chip:hover,
+    .ghost-button:hover,
+    .primary-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .story-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .story-card {
+      width: 100%;
+      text-align: right;
+      border: 1px solid rgba(31, 37, 40, 0.12);
+      background: var(--panel);
+      padding: 12px;
+      cursor: pointer;
+    }
+
+    .story-card:hover,
+    .story-card.active {
+      border-color: rgba(163, 61, 78, 0.55);
+      background: #fff8f4;
+    }
+
+    .story-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 5px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      min-height: 26px;
+      padding: 3px 8px;
+      border: 1px solid rgba(183, 121, 31, 0.28);
+      color: #755018;
+      background: #fff6df;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .story-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .detail {
+      min-height: 640px;
+      overflow: hidden;
+    }
+
+    .visual-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 210px;
+      gap: 20px;
+      padding: 28px;
+      background:
+        linear-gradient(90deg, rgba(31, 37, 40, 0.92), rgba(49, 95, 145, 0.82)),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 16px);
+      color: #fff;
+    }
+
+    .kicker {
+      margin-bottom: 10px;
+      color: #f7dca0;
+      font-weight: 700;
+    }
+
+    .detail h2 {
+      margin-bottom: 10px;
+      font-size: clamp(1.7rem, 4vw, 3.2rem);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1.02rem;
+    }
+
+    .miniature {
+      align-self: center;
+      width: 100%;
+      min-height: 180px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+    }
+
+    .miniature svg {
+      width: 150px;
+      height: 150px;
+    }
+
+    .detail-body {
+      padding: 24px 28px 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .meta {
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: #fffdf8;
+      min-height: 86px;
+    }
+
+    .meta strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section {
+      border-top: 1px solid rgba(31, 37, 40, 0.12);
+      padding-top: 18px;
+    }
+
+    .section h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .question {
+      border-right: 5px solid var(--rose);
+      background: #fff4f5;
+      padding: 14px 16px;
+      font-weight: 700;
+    }
+
+    .source {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      color: #4d565a;
+      background: #f6f8f7;
+      border: 1px solid rgba(23, 111, 107, 0.18);
+      padding: 14px 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(31, 37, 40, 0.12);
+      padding-top: 18px;
+    }
+
+    .primary-button {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .ghost-button {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 850px) {
+      .topbar,
+      .visual-band {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .visual-band {
+        display: block;
+      }
+
+      .miniature {
+        margin-top: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        padding-top: 16px;
+      }
+
+      .visual-band,
+      .detail-body {
+        padding: 18px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-title {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .status {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="7" y="7" width="86" height="86" fill="#fff7e6" stroke="#a33d4e" stroke-width="3"></rect>
+          <path d="M24 62 C40 52, 43 30, 65 25 C59 38, 67 45, 78 49 C62 54, 55 65, 55 80 C48 68, 38 64, 24 62 Z" fill="#176f6b"></path>
+          <path d="M34 58 C45 54, 51 43, 58 33" fill="none" stroke="#f4d58d" stroke-width="4" stroke-linecap="round"></path>
+          <circle cx="65" cy="32" r="4" fill="#a33d4e"></circle>
+        </svg>
+        <div>
+          <h1>شاهنامه برای امروز</h1>
+          <p class="tagline">کارت‌های داستانی کوتاه برای خواندن، فکر کردن و گفت‌وگو</p>
+        </div>
+      </div>
+      <div class="status" aria-label="وضعیت نمونه">
+        <span class="dot"></span>
+        نمونه MVP بدون اتصال اینترنت
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="دموی کارت‌های شاهنامه">
+      <aside class="sidebar">
+        <div class="filter-row">
+          <label for="storySelect">انتخاب داستان</label>
+          <select id="storySelect"></select>
+        </div>
+        <div class="theme-tabs" id="themeTabs" aria-label="فیلتر موضوعی"></div>
+        <div class="story-list" id="storyList"></div>
+      </aside>
+
+      <article class="detail" id="detail" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <script>
+    const stories = [
+      {
+        id: "kaveh",
+        title: "کاوه آهنگر",
+        period: "اسطوره‌ای",
+        theme: "دادخواهی",
+        tone: "ایستادن در برابر ترس",
+        characters: ["کاوه", "ضحاک", "فریدون"],
+        summary: "کاوه، پدری داغ‌دیده و آهنگری از میان مردم، در برابر فرمان ضحاک می‌ایستد. او چرم آهنگری خود را به نشانه اعتراض بالا می‌برد و صدای مردمی می‌شود که مدت‌ها از ترس خاموش مانده‌اند.",
+        idea: "قدرت همیشه از تاج و تخت نمی‌آید؛ گاهی از کسی شروع می‌شود که می‌گوید دیگر کافی است.",
+        todayQuestion: "اگر در مدرسه، شهر یا فضای مجازی بی‌عدالتی ببینی، اعتراض مسئولانه و سازنده از کجا شروع می‌شود؟",
+        sourceNote: "جای ارجاع دقیق: داستان ضحاک و قیام کاوه در شاهنامه. لینک و بازه ابیات بعدا تکمیل شود.",
+        ganjoorHint: "برای نسخه نهایی، متن با بخش مربوط به ضحاک در گنجور مقابله شود و هر نقل مستقیم فقط کوتاه و دقیق باشد."
+      },
+      {
+        id: "sohrab",
+        title: "رستم و سهراب",
+        period: "پهلوانی",
+        theme: "مسئولیت",
+        tone: "شناخت دیرهنگام",
+        characters: ["رستم", "سهراب", "تهمینه"],
+        summary: "سهراب جوان برای یافتن پدر و ساختن آینده‌ای بزرگ راهی میدان می‌شود، اما پنهان‌کاری و غرور، او و رستم را روبه‌روی هم قرار می‌دهد. تراژدی وقتی آشکار می‌شود که شناخت، دیرتر از زخم می‌رسد.",
+        idea: "گاهی شجاعت بدون گفت‌وگو و شناخت، به جای نجات دادن، زخمی عمیق‌تر می‌سازد.",
+        todayQuestion: "چه چیزهایی را باید پیش از تصمیم‌های بزرگ بپرسیم تا قربانی سوءتفاهم و غرور نشویم؟",
+        sourceNote: "جای ارجاع دقیق: داستان رستم و سهراب در بخش پهلوانی شاهنامه. لینک گنجور و شماره ابیات بعدا افزوده شود.",
+        ganjoorHint: "در نسخه بعدی، چند بیت کلیدی با منبع معتبر بررسی و فقط به اندازه مجاز نقل شود."
+      },
+      {
+        id: "siavash",
+        title: "سیاوش",
+        period: "پهلوانی",
+        theme: "پاکی و انتخاب",
+        tone: "وفاداری به حقیقت",
+        characters: ["سیاوش", "سودابه", "کی‌کاووس", "افراسیاب"],
+        summary: "سیاوش میان تهمت، قدرت و سیاست گرفتار می‌شود. او برای اثبات پاکی از آتش می‌گذرد، اما جهان همیشه با آدم درستکار مهربان نیست و انتخاب‌های دشوار او سرنوشت نسل‌ها را تغییر می‌دهد.",
+        idea: "درستکاری فقط وقتی آسان است که هزینه نداشته باشد؛ ارزش واقعی آن در لحظه فشار معلوم می‌شود.",
+        todayQuestion: "وقتی حقیقت به ضررت تمام می‌شود، چطور می‌شود هم شجاع بود و هم خردمندانه رفتار کرد؟",
+        sourceNote: "جای ارجاع دقیق: داستان سیاوش، گذر از آتش و رفتن به توران. نسخه و بازه ابیات باید ثبت شود.",
+        ganjoorHint: "برای تکمیل آموزشی، خط داستان با متن گنجور و یک تصحیح معتبر مقایسه شود."
+      },
+      {
+        id: "zal",
+        title: "زال و رودابه",
+        period: "پهلوانی",
+        theme: "هویت",
+        tone: "فراتر رفتن از قضاوت",
+        characters: ["زال", "رودابه", "سام", "سیمرغ"],
+        summary: "زال به خاطر ظاهر متفاوتش طرد می‌شود، اما با کمک سیمرغ رشد می‌کند و بعدها در عشق به رودابه با مرزهای خانوادگی و سیاسی روبه‌رو می‌شود. داستان او درباره دیده‌شدن، انتخاب و ساختن هویت است.",
+        idea: "تفاوت می‌تواند آغاز تنهایی باشد، اما می‌تواند به دانایی و مسیر تازه هم تبدیل شود.",
+        todayQuestion: "چطور می‌شود با تفاوت‌های ظاهری، خانوادگی یا فرهنگی کسی عادلانه‌تر برخورد کرد؟",
+        sourceNote: "جای ارجاع دقیق: داستان زال، سیمرغ و پیوند زال و رودابه. لینک و ابیات بعدا تکمیل شود.",
+        ganjoorHint: "نسخه نهایی باید میان بازنویسی داستان و نقل مستقیم از شاهنامه مرز روشن داشته باشد."
+      },
+      {
+        id: "esfandiar",
+        title: "رستم و اسفندیار",
+        period: "پهلوانی",
+        theme: "خرد",
+        tone: "وظیفه در برابر وجدان",
+        characters: ["رستم", "اسفندیار", "گشتاسپ", "زال"],
+        summary: "اسفندیار با فرمان شاه به سراغ رستم می‌رود، اما هر دو پهلوان می‌دانند که جنگ میان آن‌ها ساده و عادلانه نیست. این داستان درباره مرز فرمان‌برداری، غرور و تصمیمی است که هیچ برنده شادی ندارد.",
+        idea: "همه فرمان‌ها درست نیستند؛ خرد یعنی پیش از اطاعت، پیامد کار را دیدن.",
+        todayQuestion: "اگر یک دستور رسمی با وجدان و عدالت در تضاد باشد، چه راه‌هایی برای تصمیم‌گیری مسئولانه وجود دارد؟",
+        sourceNote: "جای ارجاع دقیق: داستان رستم و اسفندیار در شاهنامه. شماره بخش و ابیات باید افزوده شود.",
+        ganjoorHint: "پیش از انتشار، روایت خلاصه با گنجور و منبع چاپی معتبر مقابله شود."
+      }
+    ];
+
+    const themeTabs = document.getElementById("themeTabs");
+    const storyList = document.getElementById("storyList");
+    const storySelect = document.getElementById("storySelect");
+    const detail = document.getElementById("detail");
+
+    let activeTheme = "همه";
+    let activeId = stories[0].id;
+
+    function uniqueThemes() {
+      return ["همه", ...Array.from(new Set(stories.map((story) => story.theme)))];
+    }
+
+    function filteredStories() {
+      if (activeTheme === "همه") {
+        return stories;
+      }
+      return stories.filter((story) => story.theme === activeTheme);
+    }
+
+    function storyById(id) {
+      return stories.find((story) => story.id === id) || stories[0];
+    }
+
+    function ensureActiveVisible() {
+      const visible = filteredStories();
+      if (!visible.some((story) => story.id === activeId)) {
+        activeId = visible[0]?.id || stories[0].id;
+      }
+    }
+
+    function renderTabs() {
+      themeTabs.innerHTML = "";
+      uniqueThemes().forEach((theme) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `chip${theme === activeTheme ? " active" : ""}`;
+        button.textContent = theme;
+        button.addEventListener("click", () => {
+          activeTheme = theme;
+          ensureActiveVisible();
+          render();
+        });
+        themeTabs.appendChild(button);
+      });
+    }
+
+    function renderSelect() {
+      storySelect.innerHTML = "";
+      filteredStories().forEach((story) => {
+        const option = document.createElement("option");
+        option.value = story.id;
+        option.textContent = story.title;
+        option.selected = story.id === activeId;
+        storySelect.appendChild(option);
+      });
+    }
+
+    function renderList() {
+      storyList.innerHTML = "";
+      filteredStories().forEach((story) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `story-card${story.id === activeId ? " active" : ""}`;
+        button.innerHTML = `
+          <span class="story-title">
+            <span>${story.title}</span>
+            <span class="badge">${story.theme}</span>
+          </span>
+          <p>${story.tone}</p>
+        `;
+        button.addEventListener("click", () => {
+          activeId = story.id;
+          render();
+        });
+        storyList.appendChild(button);
+      });
+    }
+
+    function renderDetail() {
+      const story = storyById(activeId);
+      const visible = filteredStories();
+      const index = visible.findIndex((item) => item.id === activeId);
+      detail.innerHTML = `
+        <div class="visual-band">
+          <div>
+            <p class="kicker">${story.period} / ${story.theme}</p>
+            <h2>${story.title}</h2>
+            <p class="lead">${story.idea}</p>
+          </div>
+          <div class="miniature" aria-hidden="true">
+            <svg viewBox="0 0 160 160">
+              <rect x="20" y="18" width="120" height="124" fill="#fff7e6" opacity="0.95"></rect>
+              <path d="M42 111 C50 78, 68 50, 105 38 C96 58, 103 74, 126 88 C96 86, 77 103, 70 132 C63 117, 54 112, 42 111 Z" fill="#f2c66d"></path>
+              <path d="M48 106 C67 100, 82 75, 97 47" fill="none" stroke="#176f6b" stroke-width="7" stroke-linecap="round"></path>
+              <path d="M34 125 H126" stroke="#a33d4e" stroke-width="6" stroke-linecap="round"></path>
+              <circle cx="109" cy="48" r="6" fill="#a33d4e"></circle>
+            </svg>
+          </div>
+        </div>
+        <div class="detail-body">
+          <div class="meta-grid">
+            <div class="meta">
+              <strong>شخصیت‌ها</strong>
+              <span>${story.characters.join("، ")}</span>
+            </div>
+            <div class="meta">
+              <strong>دوره</strong>
+              <span>${story.period}</span>
+            </div>
+            <div class="meta">
+              <strong>موضوع محوری</strong>
+              <span>${story.theme}</span>
+            </div>
+          </div>
+
+          <section class="section">
+            <h3>خلاصه داستان</h3>
+            <p>${story.summary}</p>
+          </section>
+
+          <section class="section">
+            <h3>پرسش امروز</h3>
+            <div class="question">${story.todayQuestion}</div>
+          </section>
+
+          <section class="section">
+            <h3>یادداشت منبع</h3>
+            <div class="source">
+              <span>${story.sourceNote}</span>
+              <span>${story.ganjoorHint}</span>
+            </div>
+          </section>
+
+          <div class="actions">
+            <button class="primary-button" type="button" id="nextStory">داستان بعدی</button>
+            <button class="ghost-button" type="button" id="resetTheme">نمایش همه موضوع‌ها</button>
+            <span class="count">کارت ${index + 1} از ${visible.length}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("nextStory").addEventListener("click", () => {
+        const nextIndex = (index + 1) % visible.length;
+        activeId = visible[nextIndex].id;
+        render();
+      });
+
+      document.getElementById("resetTheme").addEventListener("click", () => {
+        activeTheme = "همه";
+        render();
+      });
+    }
+
+    function render() {
+      ensureActiveVisible();
+      renderTabs();
+      renderSelect();
+      renderList();
+      renderDetail();
+    }
+
+    storySelect.addEventListener("change", (event) => {
+      activeId = event.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
